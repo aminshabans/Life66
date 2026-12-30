@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="description" content="66 — برنامه ساده پیگیری عادت‌ها">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>۶۶ | نظم روزانه</title>
+<style>
+:root{--bg:#f7f7f4;--paper:#fff;--ink:#242620;--muted:#85877f;--line:#e9e9e3;--soft:#f0f1eb;--accent:#596b55;--accent2:#e8eee5;--danger:#a34c45;--radius:18px}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.app{max-width:720px;margin:auto;padding:20px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}
+.brand{font-size:28px;font-weight:800;letter-spacing:-1px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.5px;margin-top:-5px}
+.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:12px;width:42px;height:42px;color:var(--ink);font-size:18px}
+h1{font-size:22px;margin:0 0 4px} .sub{color:var(--muted);font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:14px 0}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.daynum{font-size:34px;font-weight:800;line-height:1.2}.daynum span{font-size:14px;color:var(--muted);font-weight:500}
+.progress{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 8px}.progress>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 12px}
+.datebar input{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 10px;color:var(--ink)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.pillar{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 4px;text-align:center;color:var(--ink)}
+.pillar b{display:block;font-size:18px}.pillar small{font-size:11px;color:var(--muted)}
+.pillar.active{border-color:var(--accent);background:var(--accent2)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px}
+.sectionhead h2{font-size:16px;margin:0}.plain{border:0;background:none;color:var(--accent);font-size:13px;padding:5px}
+.habit{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.habit:last-child{border-bottom:0}.check{appearance:none;width:23px;height:23px;border:1.5px solid #c9ccc3;border-radius:8px;flex:none;display:grid;place-items:center}
+.check:checked{background:var(--accent);border-color:var(--accent)}.check:checked:after{content:"✓";color:white;font-size:15px}
+.habitname{flex:1;font-size:14px}.habit.done .habitname{color:var(--muted);text-decoration:line-through}
+.habit-actions{display:flex;gap:2px}.tiny{border:0;background:none;color:var(--muted);padding:5px;font-size:14px}
+.empty{color:var(--muted);font-size:13px;padding:14px 4px}
+.primary{background:var(--accent);color:white;border:0;border-radius:12px;padding:11px 15px;font-size:13px}
+.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13px}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.eval{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.eval:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:12px;font-size:12px}nav button.active{background:var(--accent2);color:var(--accent)}
+.view{display:none}.view.active{display:block}
+.modal{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{background:var(--paper);border-radius:22px 22px 16px 16px;padding:20px;width:min(100%,520px);max-height:85vh;overflow:auto}
+.sheet h3{margin:0 0 12px}.close{float:left;border:0;background:var(--soft);border-radius:9px;padding:4px 10px}
+.note{font-size:11px;color:var(--muted);margin-top:10px}
+@media(min-width:600px){.app{padding-top:28px}.modal{align-items:center}.sheet{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">66<small>نظم روزانه</small></div><button class="iconbtn" id="settingsBtn" aria-label="تنظیمات">⚙</button></header>
+
+<section id="todayView" class="view active">
+  <div class="topline"><div><h1>هر روز، یک قدم.</h1><div class="sub">پیشرفت مهم‌تر از بی‌نقص بودن است.</div></div></div>
+  <div class="card">
+    <div class="topline"><div><div class="daynum" id="dayNumber">۱ <span>/ ۶۶</span></div><div class="sub" id="dayLabel">روز برنامه</div></div><div style="text-align:left"><div class="daynum" id="percent">۰٪</div><div class="sub">انجام امروز</div></div></div>
+    <div class="progress"><i id="todayBar" style="width:0%"></i></div>
+    <div class="stats"><span id="doneCount">۰ از ۰ عادت</span><span id="overallCount">۰٪ پیشرفت کل</span></div>
+  </div>
+  <div class="datebar"><button class="secondary" id="prevDay">‹ روز قبل</button><input type="date" id="selectedDate"><button class="secondary" id="nextDay">روز بعد ›</button></div>
+  <div class="pillars" id="pillarTabs">
+    <button class="pillar active" data-pillar="mehra"><b>✳</b><small>مهرا</small></button>
+    <button class="pillar" data-pillar="dara"><b>◇</b><small>دارا</small></button>
+    <button class="pillar" data-pillar="mana"><b>♡</b><small>مانا</small></button>
+    <button class="pillar" data-pillar="yara"><b>☾</b><small>یارا</small></button>
+  </div>
+  <div class="sectionhead"><h2 id="pillarTitle">مهرا</h2><button class="plain" id="addHabit">+ افزودن عادت</button></div>
+  <div class="card" id="habitList"></div>
+  <div class="sectionhead"><h2>یادداشت امروز</h2></div>
+  <div class="card"><textarea id="dailyNote" placeholder="امروز چه چیزی یاد گرفتم؟ چه چیزی را بهتر می‌کنم؟"></textarea><div class="note">یادداشت به‌صورت خودکار روی همین گوشی ذخیره می‌شود.</div></div>
+</section>
+
+<section id="progressView" class="view">
+  <h1>گزارش پیشرفت</h1><div class="sub">مسیر ۶۶ روزه، بدون نیاز به شروع دوباره.</div>
+  <div class="card"><div class="topline"><b>پیشرفت کلی</b><strong id="totalPercent">۰٪</strong></div><div class="progress"><i id="totalBar" style="width:0%"></i></div><div class="stats"><span id="totalDone">۰ عادت انجام‌شده</span><span id="totalPossible">۰ مورد ثبت‌شده</span></div></div>
+  <div class="sectionhead"><h2>ارزیابی‌های دوره</h2></div><div class="card" id="evaluations"></div>
+  <div class="sectionhead"><h2>عملکرد حوزه‌ها</h2></div><div class="card" id="pillarStats"></div>
+</section>
+
+<section id="settingsView" class="view">
+  <h1>تنظیمات</h1><div class="sub">مدیریت دوره و اطلاعات برنامه</div>
+  <div class="card">
+    <div class="field"><label>تاریخ شروع دوره</label><input type="date" id="startDate"></div>
+    <div class="note">شماره روز بر اساس فاصله تقویمی از تاریخ شروع محاسبه می‌شود. جا افتادن یک روز باعث حذف پیشرفت قبلی نمی‌شود.</div>
+    <div class="actions" style="margin-top:14px"><button class="primary" id="saveStart">ذخیره تاریخ شروع</button></div>
+  </div>
+  <div class="card">
+    <b>پشتیبان‌گیری</b><p class="sub">برای نگهداری یا انتقال اطلاعات، از داده‌ها خروجی بگیر و بعداً فایل را بازیابی کن.</p>
+    <div class="actions"><button class="secondary" id="exportBtn">خروجی گرفتن</button><button class="secondary" id="importBtn">بازیابی فایل</button><input type="file" id="importFile" accept="application/json" hidden></div>
+  </div>
+  <div class="card">
+    <b>درباره برنامه</b><p class="sub">نسخه ۱ · آفلاین · اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود.</p>
+    <button class="secondary" id="installBtn" style="display:none">نصب روی گوشی</button>
+  </div>
+</section>
+</div>
+<nav><button class="active" data-view="todayView">امروز</button><button data-view="progressView">گزارش</button><button data-view="settingsView">تنظیمات</button></nav>
+
+<div class="modal" id="habitModal"><div class="sheet"><button class="close" data-close="habitModal">بستن</button><h3 id="modalTitle">عادت جدید</h3><div class="field"><label>نام عادت</label><input id="habitName" maxlength="70" placeholder="مثلاً ۲۰ دقیقه مطالعه"></div><div class="field"><label>حوزه زندگی</label><select id="habitPillar"><option value="mehra">مهرا</option><option value="dara">دارا</option><option value="mana">مانا</option><option value="yara">یارا</option></select></div><div class="actions"><button class="primary" id="saveHabit">ذخیره عادت</button><button class="secondary" id="deleteHabit" style="display:none">حذف</button></div></div></div>
+<div class="modal" id="evalModal"><div class="sheet"><button class="close" data-close="evalModal">بستن</button><h3 id="evalTitle">ارزیابی</h3><div class="field"><label>چه چیزی خوب پیش رفت؟</label><textarea id="evalGood"></textarea></div><div class="field"><label>چه چیزی نیاز به اصلاح دارد؟</label><textarea id="evalImprove"></textarea></div><div class="field"><label>اقدام مشخص تا مرحله بعد</label><textarea id="evalNext"></textarea></div><button class="primary" id="saveEval">ذخیره ارزیابی</button></div></div>
+<script>
+const KEY='life66.v1', names={mehra:'مهرا',dara:'دارا',mana:'مانا',yara:'یارا'};
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const dateAdd=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayDiff=(a,b)=>Math.floor((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);
+const defaultData=()=>({start:todayISO(),habits:[
+{id:'h1',name:'نماز روزانه (ادا یا قضا)',pillar:'mehra'},
+{id:'h2',name:'صدقه روزانه',pillar:'mehra'},
+{id:'h3',name:'خواندن ۷ صفحه رمان پیش از خواب',pillar:'yara'}
+],checks:{},notes:{},evaluations:{}});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||defaultData()}catch{data=defaultData()}
+let selected=todayISO(),pillar='mehra',editing=null,evalDay=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function getDay(){return dayDiff(data.start,selected)+1}
+function render(){
+ document.getElementById('selectedDate').value=selected;
+ const d=getDay(), valid=d>=1&&d<=66;
+ document.getElementById('dayNumber').innerHTML=valid?`${fa(d)} <span>/ ۶۶</span>`:'— <span>/ ۶۶</span>';
+ document.getElementById('dayLabel').textContent=valid?'روز برنامه':d<1?'قبل از شروع دوره':'دوره ۶۶ روزه به پایان رسیده';
+ const all=data.habits, completed=all.filter(h=>(data.checks[selected]||[]).includes(h.id)).length;
+ const pct=all.length?Math.round(completed/all.length*100):0;
+ document.getElementById('percent').textContent=fa(pct)+'٪';document.getElementById('todayBar').style.width=pct+'%';
+ document.getElementById('doneCount').textContent=`${fa(completed)} از ${fa(all.length)} عادت`;
+ let possible=0,done=0;for(let i=0;i<66;i++){const day=dateAdd(data.start,i);const ids=data.habits.map(h=>h.id);possible+=ids.length;done+=(data.checks[day]||[]).filter(id=>ids.includes(id)).length}
+ const op=possible?Math.round(done/possible*100):0;document.getElementById('overallCount').textContent=fa(op)+'٪ پیشرفت کل';
+ document.querySelectorAll('.pillar').forEach(b=>b.classList.toggle('active',b.dataset.pillar===pillar));
+ document.getElementById('pillarTitle').textContent=names[pillar];
+ const list=document.getElementById('habitList');list.innerHTML='';
+ const habits=data.habits.filter(h=>h.pillar===pillar);
+ if(!habits.length)list.innerHTML='<div class="empty">هنوز عادتی در این حوزه ثبت نشده است. می‌توانی از «افزودن عادت» شروع کنی.</div>';
+ habits.forEach(h=>{const done=(data.checks[selected]||[]).includes(h.id);const row=document.createElement('div');row.className='habit'+(done?' done':'');row.innerHTML=`<input class="check" type="checkbox" ${done?'checked':''} aria-label="انجام شد"><div class="habitname"></div><div class="habit-actions"><button class="tiny edit" aria-label="ویرایش">✎</button></div>`;row.querySelector('.habitname').textContent=h.name;row.querySelector('.check').onchange=e=>{data.checks[selected] ||= [];data.checks[selected]=e.target.checked?[...new Set([...data.checks[selected],h.id])]:data.checks[selected].filter(x=>x!==h.id);save()};row.querySelector('.edit').onclick=()=>openHabit(h);list.appendChild(row)});
+ document.getElementById('dailyNote').value=data.notes[selected]||'';
+ document.getElementById('startDate').value=data.start;
+ document.getElementById('totalPercent').textContent=fa(op)+'٪';document.getElementById('totalBar').style.width=op+'%';document.getElementById('totalDone').textContent=fa(done)+' عادت انجام‌شده';document.getElementById('totalPossible').textContent=fa(possible)+' فرصت ثبت';
+ const ev=document.getElementById('evaluations');ev.innerHTML='';[22,44,66].forEach(n=>{const e=data.evaluations[n];const row=document.createElement('div');row.className='eval';const left=document.createElement('span');left.textContent=`روز ${fa(n)} · ${e?'ثبت شده':'در انتظار'}`;const btn=document.createElement('button');btn.className='plain';btn.textContent=e?'مشاهده / ویرایش':'ثبت ارزیابی';btn.onclick=()=>openEval(n);row.append(left,btn);ev.appendChild(row)});
+ const ps=document.getElementById('pillarStats');ps.innerHTML='';Object.keys(names).forEach(p=>{const hs=data.habits.filter(h=>h.pillar===p);let a=0,b=0;for(let i=0;i<66;i++){const day=dateAdd(data.start,i);hs.forEach(h=>{b++;if((data.checks[day]||[]).includes(h.id))a++})}const r=document.createElement('div');r.className='eval';r.innerHTML=`<span>${names[p]}</span><b>${fa(b?Math.round(a/b*100):0)}٪</b>`;ps.appendChild(r)});
+}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.querySelectorAll('.pillar').forEach(b=>b.onclick=()=>{pillar=b.dataset.pillar;render()});
+document.getElementById('selectedDate').onchange=e=>{selected=e.target.value||todayISO();render()};
+document.getElementById('prevDay').onclick=()=>{selected=dateAdd(selected,-1);render()};
+document.getElementById('nextDay').onclick=()=>{selected=dateAdd(selected,1);render()};
+document.getElementById('dailyNote').oninput=e=>{data.notes[selected]=e.target.value;localStorage.setItem(KEY,JSON.stringify(data))};
+function openHabit(h){editing=h?.id||null;document.getElementById('modalTitle').textContent=h?'ویرایش عادت':'عادت جدید';document.getElementById('habitName').value=h?.name||'';document.getElementById('habitPillar').value=h?.pillar||pillar;document.getElementById('deleteHabit').style.display=h?'inline-block':'none';document.getElementById('habitModal').classList.add('show')}
+document.getElementById('addHabit').onclick=()=>openHabit();document.getElementById('saveHabit').onclick=()=>{const name=document.getElementById('habitName').value.trim();if(!name)return alert('نام عادت را وارد کن.');const p=document.getElementById('habitPillar').value;if(editing){const h=data.habits.find(x=>x.id===editing);h.name=name;h.pillar=p}else data.habits.push({id:'h'+Date.now(),name,pillar:p});pillar=p;document.getElementById('habitModal').classList.remove('show');save()};
+document.getElementById('deleteHabit').onclick=()=>{if(!editing||!confirm('این عادت حذف شود؟'))return;data.habits=data.habits.filter(h=>h.id!==editing);Object.keys(data.checks).forEach(d=>data.checks[d]=data.checks[d].filter(x=>x!==editing));document.getElementById('habitModal').classList.remove('show');save()};
+function openEval(n){evalDay=n;const e=data.evaluations[n]||{};document.getElementById('evalTitle').textContent=`ارزیابی روز ${fa(n)}`;document.getElementById('evalGood').value=e.good||'';document.getElementById('evalImprove').value=e.improve||'';document.getElementById('evalNext').value=e.next||'';document.getElementById('evalModal').classList.add('show')}
+document.getElementById('saveEval').onclick=()=>{data.evaluations[evalDay]={good:document.getElementById('evalGood').value,improve:document.getElementById('evalImprove').value,next:document.getElementById('evalNext').value};document.getElementById('evalModal').classList.remove('show');save()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).classList.remove('show'));
+document.getElementById('settingsBtn').onclick=()=>showView('settingsView');
+document.getElementById('saveStart').onclick=()=>{const s=document.getElementById('startDate').value;if(!s)return alert('تاریخ شروع را انتخاب کن.');if(confirm('تاریخ شروع دوره تغییر کند؟ ثبت‌های قبلی حفظ می‌شوند اما شماره روزها جابه‌جا خواهد شد.')){data.start=s;save()}};
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='66-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.start||!Array.isArray(x.habits)||!x.checks)throw Error();if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){data=x;save();alert('بازیابی انجام شد.')}}catch{alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const b=document.getElementById('installBtn');b.style.display='inline-block';b.onclick=async()=>{installPrompt.prompt();installPrompt=null}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
